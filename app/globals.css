@@ -1,26 +1,228 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Brand colors */
+  --color-brand-50: oklch(0.97 0.02 265);
+  --color-brand-100: oklch(0.93 0.05 265);
+  --color-brand-200: oklch(0.86 0.10 265);
+  --color-brand-300: oklch(0.75 0.16 265);
+  --color-brand-400: oklch(0.63 0.22 265);
+  --color-brand-500: oklch(0.52 0.27 265);
+  --color-brand-600: oklch(0.44 0.28 265);
+  --color-brand-700: oklch(0.37 0.26 265);
+  --color-brand-800: oklch(0.30 0.22 265);
+  --color-brand-900: oklch(0.22 0.15 265);
+  --color-brand-950: oklch(0.14 0.09 265);
+
+  /* Accent - electric cyan */
+  --color-accent-400: oklch(0.82 0.18 205);
+  --color-accent-500: oklch(0.72 0.20 205);
+  --color-accent-600: oklch(0.61 0.19 205);
+
+  /* Surface */
+  --color-surface-50: oklch(0.985 0 0);
+  --color-surface-100: oklch(0.96 0.005 265);
+  --color-surface-200: oklch(0.92 0.008 265);
+  --color-surface-800: oklch(0.15 0.015 265);
+  --color-surface-900: oklch(0.09 0.015 265);
+  --color-surface-950: oklch(0.06 0.012 265);
+}
+
+/* ─── Theme CSS Variables ──────────────────────────────────────────────────── */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Light mode */
+  --bg-primary: oklch(0.985 0 0);
+  --bg-secondary: oklch(0.96 0.005 265);
+  --bg-card: oklch(0.99 0.002 265);
+  --bg-glass: rgb(255 255 255 / 0.65);
+  --bg-glass-border: rgb(0 0 0 / 0.08);
+  --bg-glass-dark: rgb(255 255 255 / 0.5);
+  --bg-input: rgb(0 0 0 / 0.04);
+  --border-input: rgb(0 0 0 / 0.12);
+
+  --text-primary: oklch(0.15 0.02 265);
+  --text-secondary: oklch(0.35 0.02 265);
+  --text-muted: oklch(0.50 0.015 265);
+  --text-faint: oklch(0.65 0.01 265);
+
+  --border-primary: rgb(0 0 0 / 0.10);
+  --border-subtle: rgb(0 0 0 / 0.05);
+
+  --scrollbar-track: oklch(0.95 0.005 265);
+  --scrollbar-thumb: oklch(0.75 0.05 265);
+  --scrollbar-thumb-hover: oklch(0.60 0.10 265);
+
+  --shadow-glow: rgb(129 140 248 / 0.15);
+  --shadow-glow-cyan: rgb(56 189 248 / 0.15);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  /* Dark mode */
+  --bg-primary: oklch(0.06 0.012 265);
+  --bg-secondary: oklch(0.09 0.015 265);
+  --bg-card: oklch(0.10 0.015 265);
+  --bg-glass: rgb(255 255 255 / 0.04);
+  --bg-glass-border: rgb(255 255 255 / 0.08);
+  --bg-glass-dark: rgb(0 0 0 / 0.4);
+  --bg-input: rgb(255 255 255 / 0.05);
+  --border-input: rgb(255 255 255 / 0.10);
+
+  --text-primary: #ffffff;
+  --text-secondary: rgb(255 255 255 / 0.70);
+  --text-muted: rgb(255 255 255 / 0.50);
+  --text-faint: rgb(255 255 255 / 0.35);
+
+  --border-primary: rgb(255 255 255 / 0.10);
+  --border-subtle: rgb(255 255 255 / 0.05);
+
+  --scrollbar-track: oklch(0.09 0.015 265);
+  --scrollbar-thumb: oklch(0.30 0.22 265);
+  --scrollbar-thumb-hover: oklch(0.44 0.28 265);
+
+  --shadow-glow: rgb(129 140 248 / 0.5);
+  --shadow-glow-cyan: rgb(56 189 248 / 0.5);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: light dark;
+  }
+
+  body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+    color: var(--text-primary);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #a78bfa 0%, #818cf8 40%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow {
+    box-shadow: 0 0 40px -10px var(--shadow-glow);
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 40px -10px var(--shadow-glow-cyan);
+  }
+
+  .glass {
+    backdrop-filter: blur(16px) saturate(180%);
+    background: var(--bg-glass);
+    border: 1px solid var(--bg-glass-border);
+  }
+
+  .glass-dark {
+    backdrop-filter: blur(16px) saturate(180%);
+    background: var(--bg-glass-dark);
+    border: 1px solid var(--bg-glass-border);
+  }
+
+  .noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    background-size: 256px;
+  }
+
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 py-20 lg:py-32;
+  }
+
+  .container-max {
+    @apply max-w-7xl mx-auto;
+  }
+
+  /* Theme-aware text utilities */
+  .text-theme {
+    color: var(--text-primary);
+  }
+
+  .text-theme-secondary {
+    color: var(--text-secondary);
+  }
+
+  .text-theme-muted {
+    color: var(--text-muted);
+  }
+
+  .text-theme-faint {
+    color: var(--text-faint);
+  }
+
+  .bg-theme {
+    background: var(--bg-primary);
+  }
+
+  .bg-theme-secondary {
+    background: var(--bg-secondary);
+  }
+
+  .bg-theme-card {
+    background: var(--bg-card);
+  }
+
+  .border-theme {
+    border-color: var(--border-primary);
+  }
+
+  .border-theme-subtle {
+    border-color: var(--border-subtle);
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Smooth theme transitions */
+* {
+  transition-property: background-color, border-color, color;
+  transition-duration: 0ms;
+}
+
+html.transitioning *,
+html.transitioning *::before,
+html.transitioning *::after {
+  transition-duration: 300ms !important;
+  transition-timing-function: ease !important;
 }
